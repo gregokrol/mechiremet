@@ -20,6 +20,7 @@
 <link rel="alternate" type="application/rss+xml" title="מחיר אמת" href="feed.xml">
 <link rel="stylesheet" href="style.css">
 
+
 </head>
 <body class="">
 <header><div class="wrap top">
@@ -34,7 +35,7 @@
 <div class="hero"><h1>איך אנחנו <span class="hl">בודקים</span> מחירים</h1>
 <p>רוב ה"מבצעים" ברשת מעלים קודם את המחיר ואז "מורידים" אותו. ככה אנחנו בודקים עסקה לפני שהיא מתפרסמת:</p></div>
 <div class="panel"><ul class="checks">
-<li><strong>מחיר מאומת</strong>: המחיר והמטבע נקראים ממקור מובנה של החנות. מחיר ישן מ-24 שעות לא נחשב מאומת.</li>
+<li><strong>מחיר מאומת</strong>: המחיר והמטבע נקראים ממקור מובנה של החנות. מחיר ישן מ-24 שעות לא נחשב מאומת (שעות השבת והחג לא נספרות, כי האתר לא מתעדכן בהן).</li>
 <li><strong>היסטוריית מחיר</strong>: משווים למחיר באותה חנות ב-30 וב-90 הימים האחרונים. "הנחה" שלא באמת ירדה מסומנת כמטעה ולא מתפרסמת, ומחיר שרק חזר למחיר שכבר היה ב-60 הימים האחרונים לא נספר כירידה.</li>
 <li><strong>השוואה בין חנויות, כשיש</strong>: כשאותו מוצר בדיוק נמצא אצלנו בכמה חנויות (לפי ברקוד או דגם), מוצגת גם ההשוואה. גדלים, צבעים ומצב (חדש/מחודש) שונים לא מושווים. זה לא קורה בכל עסקה, כי לכל חנות מוצרים משלה.</li>
 <li><strong>אישור</strong>: עסקה מתפרסמת אחרי אישור, או לבד לפי כללים קבועים כשהחיסכון המאומת גבוה.</li>
@@ -46,12 +47,19 @@
 <p>גילוי נאות: ייתכן שחלק מהקישורים באתר הם קישורי שותפים. רכישה דרכם עשויה לזכות אותנו בעמלה, ללא עלות נוספת עבורך. המחירים נבדקו במועד המצוין ועשויים להשתנות - המחיר הקובע הוא המחיר באתר החנות.</p>
 <p><a href="how-we-check.html">איך אנחנו בודקים מחירים</a> · <a href="feed.xml">RSS</a> · <a href="https://t.me/mechiremet">הערוץ בטלגרם</a></p>
 </div></footer>
-<script>(function(){function ago(s){if(s<3600){var m=Math.max(1,Math.floor(s/60));
+<script>(function(){var now=Date.now();
+document.querySelectorAll('[data-state="active"][data-until]').forEach(function(c){
+var t=parseInt(c.getAttribute("data-until"),10)*1000;if(!t||now<=t)return;
+c.setAttribute("data-state","pending");c.classList.add("pending");
+var r=c.querySelector(".ribbon");if(r){r.textContent="נדרש אימות";r.classList.remove("low")}
+var b=c.querySelector(".verify-note");if(b)b.hidden=false;
+var g=document.getElementById("pending-grid");if(g&&c.classList.contains("card"))g.appendChild(c)})})()</script><script>(function(){function ago(s){if(s<3600){var m=Math.max(1,Math.floor(s/60));
 return m==1?"לפני דקה":m==2?"לפני 2 דקות":"לפני "+m+" דקות"}if(s<86400){var h=Math.floor(s/3600);
 return h==1?"לפני שעה":h==2?"לפני שעתיים":"לפני "+h+" שעות"}var d=Math.floor(s/86400);
 return d==1?"אתמול":d==2?"לפני יומיים":"לפני "+d+" ימים"}
 document.querySelectorAll("time.ago").forEach(function(t){var x=Date.parse(t.getAttribute("datetime"));if(!x)return;
 var s=Math.max(0,(Date.now()-x)/1000),a=ago(s);t.textContent=t.hasAttribute("data-paren")?" ("+a+")":a})})()</script>
+
 
 </body>
 </html>

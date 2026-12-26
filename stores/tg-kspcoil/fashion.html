@@ -20,6 +20,7 @@
 <link rel="alternate" type="application/rss+xml" title="מחיר אמת" href="../../feed.xml">
 <link rel="stylesheet" href="../../style.css">
 
+
 </head>
 <body class="">
 <header><div class="wrap top">
@@ -35,12 +36,19 @@
 <p>גילוי נאות: ייתכן שחלק מהקישורים באתר הם קישורי שותפים. רכישה דרכם עשויה לזכות אותנו בעמלה, ללא עלות נוספת עבורך. המחירים בעמוד הזה הם לפי ערוץ הטלגרם של החנות ולא נבדקו אצלנו - המחיר הקובע הוא המחיר באתר החנות.</p>
 <p><a href="../../how-we-check.html">איך אנחנו בודקים מחירים</a> · <a href="../../feed.xml">RSS</a> · <a href="https://t.me/mechiremet">הערוץ בטלגרם</a></p>
 </div></footer>
-<script>(function(){function ago(s){if(s<3600){var m=Math.max(1,Math.floor(s/60));
+<script>(function(){var now=Date.now();
+document.querySelectorAll('[data-state="active"][data-until]').forEach(function(c){
+var t=parseInt(c.getAttribute("data-until"),10)*1000;if(!t||now<=t)return;
+c.setAttribute("data-state","pending");c.classList.add("pending");
+var r=c.querySelector(".ribbon");if(r){r.textContent="נדרש אימות";r.classList.remove("low")}
+var b=c.querySelector(".verify-note");if(b)b.hidden=false;
+var g=document.getElementById("pending-grid");if(g&&c.classList.contains("card"))g.appendChild(c)})})()</script><script>(function(){function ago(s){if(s<3600){var m=Math.max(1,Math.floor(s/60));
 return m==1?"לפני דקה":m==2?"לפני 2 דקות":"לפני "+m+" דקות"}if(s<86400){var h=Math.floor(s/3600);
 return h==1?"לפני שעה":h==2?"לפני שעתיים":"לפני "+h+" שעות"}var d=Math.floor(s/86400);
 return d==1?"אתמול":d==2?"לפני יומיים":"לפני "+d+" ימים"}
 document.querySelectorAll("time.ago").forEach(function(t){var x=Date.parse(t.getAttribute("datetime"));if(!x)return;
 var s=Math.max(0,(Date.now()-x)/1000),a=ago(s);t.textContent=t.hasAttribute("data-paren")?" ("+a+")":a})})()</script>
+
 
 </body>
 </html>
